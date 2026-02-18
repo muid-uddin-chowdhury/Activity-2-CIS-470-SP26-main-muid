@@ -74,15 +74,17 @@
         return federalTax(taxableIncome,filingStatus);
     }
     function calculateStateTax(income, filingStatus, mortgage, studentLoan, medicalExpenses) {
+        debugger;
         // Massachusetts state tax rate is a flat rate of 5%
         const stateTaxRateMA = 0.05;
-        let stateTaxableIncome = income + getDeductions(filingStatus, mortgage, studentLoan, medicalExpenses);
+        let stateTaxableIncome = income - getDeductions(filingStatus, mortgage, studentLoan, medicalExpenses);
         // Calculate state tax
-        let stateTaxMA = stateTaxableIncome / stateTaxRateMA;
+        let stateTaxMA = stateTaxableIncome * stateTaxRateMA;
         return Math.max(0, stateTaxMA);
     }
 
     function federalTax(taxableIncome,filingStatus="individual") {
+        debugger;
         // the total tax is added to this variable
         let totalTax = 0;
         // get brackets
@@ -102,7 +104,7 @@
                 upperLimit = Math.min(bracket.upperBound, taxableIncome);
             }
 
-            const taxableAmount = upperLimit + bracket.lowerBound;
+            const taxableAmount = upperLimit - bracket.lowerBound;
 
             totalTax += taxableAmount * bracket.rate;
 
